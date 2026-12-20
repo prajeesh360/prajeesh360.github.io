@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prajeesh Kurup Pramod, Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer in Bengaluru building distributed backend systems, enterprise integrations and AI-powered automation in Java and Go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #eef2f6;
+    --panel: #ffffff;
+    --ink: #12233f;
+    --muted: #51607a;
+    --line: #c9d3e0;
+    --signal: #1f5fd1;
+    --live: #b86800;
+    --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: var(--signal); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; }
+  h1, h2 { font-family: var(--display); }
+  h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+
+  header.wrap { padding-top: 4rem; padding-bottom: 2.5rem; }
+  .lede { max-width: 40rem; font-size: 1.25rem; line-height: 1.5; margin: 1.25rem 0; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+
+  /* Career trace */
+  .trace { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.25rem 0.75rem; }
+  .trace p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+  .row { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  a.row:hover { background: var(--ground); }
+  .who { font-size: 0.95rem; font-weight: 500; line-height: 1.3; }
+  .who small { display: block; font-weight: 400; color: var(--muted); }
+  /* one gridline per year; January 2018 is month 2 of 110 */
+  .lane { position: relative; height: 1.5rem; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% * 12 / 110)) calc(100% * 2 / 110) 0 / 100% 100%; }
+  .span { position: absolute; top: 0.25rem; bottom: 0.25rem; left: calc(var(--from) / 110 * 100%); width: calc(var(--len) / 110 * 100%); background: var(--signal); border-radius: 2px; transform-origin: left; animation: draw 0.5s ease-out both; animation-delay: calc(var(--from) * 9ms); }
+  .span.live { background: var(--live); }
+  @keyframes draw { from { transform: scaleX(0); } }
+  .axis { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+  .axis .lane { background: none; }
+  .axis span { position: absolute; left: calc(var(--at) / 110 * 100%); font-variant-numeric: tabular-nums; }
+
+  section { padding: 3.5rem 0 0; }
+  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .results li { border-top: 3px solid var(--ink); padding-top: 0.75rem; }
+  .results strong { display: block; font: 700 2.25rem/1.1 var(--display); }
+
+  article { display: grid; grid-template-columns: 13rem 1fr; gap: 0 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+  article .when { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  article ul { margin: 0.75rem 0 0; padding-left: 1.1rem; max-width: 44rem; }
+  article li { margin-bottom: 0.5rem; }
+
+  dl { display: grid; grid-template-columns: 13rem 1fr; gap: 0.9rem 1rem; margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+
+  footer { margin-top: 3.5rem; background: var(--ink); color: #fff; padding: 3rem 0; }
+  footer h2 { margin-bottom: 0.5rem; }
+  footer a { color: #fff; }
+
+  @media (max-width: 60rem) { .results { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 42rem) {
+    header.wrap { padding-top: 2.5rem; }
+    .results { grid-template-columns: 1fr; }
+    .row, article, dl { grid-template-columns: 1fr; }
+    .row { gap: 0.25rem; }
+    .axis > div:first-child { display: none; }
+    article .when { margin-bottom: 0.5rem; }
+    dl { gap: 0.25rem; }
+    dd { margin-bottom: 0.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .span { animation: none; }
+  }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .span { animation: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    footer { background: none; color: var(--ink); padding: 1rem 0; }
+    footer a { color: var(--ink); }
+    article { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Prajeesh Kurup Pramod</h1>
+  <p class="lede">Senior Software Engineer building high-throughput distributed backends, enterprise integrations and AI-powered automation in Java and Go.</p>
+  <ul class="contact">
+    <li>Bengaluru, India</li>
+    <li><a href="mailto:prajeeshkpramod@gmail.com">prajeeshkpramod@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/prajeeshpramod/">LinkedIn</a></li>
+    <li><a href="https://github.com/prajeesh360">GitHub</a></li>
+  </ul>
+</header>
+
+<main class="wrap">
+  <nav class="trace" aria-label="Career timeline">
+    <p>Career trace, November 2017 to today. Pick a span to read about the role.</p>
+    <a class="row" href="#aa-senior">
+      <div class="who">Automation Anywhere<small>Mar 2024 to present</small></div>
+      <div class="lane"><span class="span live" style="--from:76;--len:34"></span></div>
+    </a>
+    <a class="row" href="#evoluteiq">
+      <div class="who">EvoluteIQ<small>Aug 2023 to Feb 2024</small></div>
+      <div class="lane"><span class="span" style="--from:69;--len:7"></span></div>
+    </a>
+    <a class="row" href="#aa-sde">
+      <div class="who">Automation Anywhere<small>Jan 2022 to Aug 2023</small></div>
+      <div class="lane"><span class="span" style="--from:50;--len:19"></span></div>
+    </a>
+    <a class="row" href="#payex">
+      <div class="who">Global PayEX<small>Mar 2021 to Jan 2022</small></div>
+      <div class="lane"><span class="span" style="--from:40;--len:10"></span></div>
+    </a>
+    <a class="row" href="#torry">
+      <div class="who">Torry Harris<small>Nov 2017 to Mar 2021</small></div>
+      <div class="lane"><span class="span" style="--from:0;--len:40"></span></div>
+    </a>
+    <div class="row axis" aria-hidden="true">
+      <div></div>
+      <div class="lane">
+        <span style="--at:2">2018</span>
+        <span style="--at:26">2020</span>
+        <span style="--at:50">2022</span>
+        <span style="--at:74">2024</span>
+        <span style="--at:98">2026</span>
+      </div>
+    </div>
+  </nav>
+
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p style="max-width:44rem;margin:0">I have 8+ years of experience designing and scaling distributed systems, and taking new products from first idea to production. I lead by setting architecture and security standards, reviewing code closely and mentoring engineers, and I keep cloud-native services highly available on AWS and GCP.</p>
+  </section>
+
+  <section aria-labelledby="results">
+    <h2 id="results">Results</h2>
+    <ul class="results">
+      <li><strong>30%</strong>lower latency in the services behind AI-driven Automation Summary and Recommendations</li>
+      <li><strong>99.9%</strong>availability target achieved across AWS and Kubernetes</li>
+      <li><strong>15%</strong>less cloud overhead through AWS and GCP resource optimisation</li>
+      <li><strong>2 interns</strong>mentored into full-time roles</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+
+    <article id="aa-senior">
+      <p class="when">Mar 2024 to present<br>Bengaluru</p>
+      <div>
+        <h3>Senior Software Engineer, Automation Anywhere</h3>
+        <ul>
+          <li>Architected and scaled the backend services behind AI-driven Automation Summary and Recommendations, optimising processing pipelines and cutting latency by 30% for enterprise customers.</li>
+          <li>Technical owner for core Automation Discovery components, designing high-throughput data processing with gRPC, Server-Sent Events and WebSockets.</li>
+          <li>Conceived and delivered the macOS Outlook integration package from scratch, expanding the platform and helping secure key enterprise revenue.</li>
+          <li>Built Email, Outlook and Microsoft 365 command packages on the Microsoft Graph API for secure, high-volume integrations.</li>
+          <li>Established team-wide practices for architecture, security and code review, and mentored junior engineers.</li>
+          <li>Led root-cause analyses and resolved complex distributed system issues across AWS and Kubernetes, achieving a 99.9% availability target.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="evoluteiq">
+      <p class="when">Aug 2023 to Feb 2024<br>Bengaluru</p>
+      <div>
+        <h3>Senior Software Engineer, EvoluteIQ</h3>
+        <ul>
+          <li>Designed and built an enterprise data catalog, taxonomy and classification engine that powers intelligent workflow automation and structured data parsing.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="aa-sde">
+      <p class="when">Jan 2022 to Aug 2023<br>Bengaluru</p>
+      <div>
+        <h3>Senior Software Development Engineer, Automation Anywhere</h3>
+        <ul>
+          <li>Architected and delivered key features for the IQ Bot and Co-Pilot platforms with Spring Boot microservices.</li>
+          <li>Built diagnostic utilities that isolated system and cloud infrastructure anomalies, improving resilience and self-healing.</li>
+          <li>Worked with Cloud Operations on AWS and GCP edge cases, with optimisations that cut cloud overhead by 15%.</li>
+          <li>Led critical investigations with L2/L3 support, unblocking high-value enterprise accounts with customer-specific patches and diagnostics.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="payex">
+      <p class="when">Mar 2021 to Jan 2022<br>Mumbai</p>
+      <div>
+        <h3>Java Developer, Global PayEX</h3>
+        <ul>
+          <li>Subject matter expert for Eclipse Vert.x, driving the migration of a monolithic financial platform to reactive microservices.</li>
+          <li>Worked with clients and executive leadership to design a secure, scalable data ingestion pipeline with Apache NiFi and Kafka.</li>
+          <li>Architected Vert.x applications for major financial institutions that met strict compliance and security audit requirements.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="torry">
+      <p class="when">Nov 2017 to Mar 2021<br>Bengaluru</p>
+      <div>
+        <h3>Software Engineer, Torry Harris Business Solutions</h3>
+        <ul>
+          <li>Core member of the gateway team, owning design, low-level design documentation, development and production deployment of an enterprise API management tool.</li>
+          <li>Built an event-driven, non-blocking API gateway on Vert.x for low-latency, high-concurrency traffic.</li>
+          <li>Led a developer team on a tight-deadline gateway initiative while directing CI/CD automation across multiple products.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl>
+      <dt>Languages</dt>
+      <dd>Java, Go, SQL, AppleScript, HTML/CSS</dd>
+      <dt>Frameworks and APIs</dt>
+      <dd>Spring Boot, gRPC, REST, Vert.x, Microsoft Graph API, Outlook APIs, WebSockets, SSE, JAX-RS</dd>
+      <dt>Data and caching</dt>
+      <dd>MongoDB, MySQL, PostgreSQL, OpenSearch, Redis, Apache Ignite, Hazelcast</dd>
+      <dt>Cloud and DevOps</dt>
+      <dd>AWS, GCP, Kubernetes, Docker, Terraform, CI/CD, Nginx, Ansible, Apache NiFi, cloud operations</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <p style="margin:0"><strong>B.Tech in Computer Science and Engineering</strong>, 2017<br>Sri Vellappally Natesan College of Engineering</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p style="margin:0"><a href="mailto:prajeeshkpramod@gmail.com">prajeeshkpramod@gmail.com</a></p>
+    <p style="margin:0.5rem 0 0"><a href="https://www.linkedin.com/in/prajeeshpramod/">LinkedIn</a> and <a href="https://github.com/prajeesh360">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
