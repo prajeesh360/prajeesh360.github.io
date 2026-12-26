@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prajeesh Kurup Pramod, Senior Software Engineer</title>
 <meta name="description" content="Senior Software Engineer in Bengaluru building distributed backend systems, enterprise integrations and AI-powered automation in Java and Go.">
+<meta name="theme-color" content="#12233f">
+<link rel="canonical" href="https://prajeeshpramod.in/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Prajeesh Kurup Pramod, Senior Software Engineer">
+<meta property="og:description" content="Distributed backends, enterprise integrations and AI-powered automation in Java and Go.">
+<meta property="og:url" content="https://prajeeshpramod.in/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312233f'/%3E%3Cpath d='M12 44h22V32h12v-8h6' fill='none' stroke='%236ea3ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Prajeesh Kurup Pramod","jobTitle":"Senior Software Engineer","worksFor":{"@type":"Organization","name":"Automation Anywhere"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"email":"mailto:prajeeshkpramod@gmail.com","url":"https://prajeeshpramod.in/","sameAs":["https://www.linkedin.com/in/prajeeshpramod/","https://github.com/prajeesh360"]}
+</script>
+<script>
+  /* set the theme before first paint so the page never flashes the wrong colours */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -16,8 +36,25 @@
     --muted: #51607a;
     --line: #c9d3e0;
     --signal: #1f5fd1;
+    --on-signal: #ffffff;
     --live: #b86800;
+    --bar: rgba(238, 242, 246, 0.92);
+    --footer: #12233f;
     --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --ground: #0d1524;
+    --panel: #142038;
+    --ink: #e6edf7;
+    --muted: #9fb0c8;
+    --line: #2a3b57;
+    --signal: #6ea3ff;
+    --on-signal: #0d1524;
+    --live: #f0a23a;
+    --bar: rgba(13, 21, 36, 0.92);
+    --footer: #08101c;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -29,22 +66,42 @@
   }
   .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
   a { color: var(--signal); text-underline-offset: 0.18em; }
-  a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
   h1, h2, h3 { line-height: 1.15; margin: 0; }
   h1, h2 { font-family: var(--display); }
   h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 700; letter-spacing: -0.01em; }
   h2 { font-size: 2rem; margin-bottom: 1.5rem; }
   h3 { font-size: 1.15rem; font-weight: 600; }
+  .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: var(--ground); padding: 0.5rem 1rem; z-index: 20; }
+  .skip:focus { left: 0.5rem; }
 
-  header.wrap { padding-top: 4rem; padding-bottom: 2.5rem; }
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--bar); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 1.5rem; height: 3.25rem; }
+  .bar .brand { font: 700 1.1rem var(--display); color: var(--ink); text-decoration: none; margin-right: auto; }
+  .bar a.link { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .bar a.link:hover { color: var(--ink); text-decoration: underline; }
+  .toggle { font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; cursor: pointer; }
+  .toggle:hover { border-color: var(--signal); }
+
+  header.hero { padding-top: 4rem; padding-bottom: 2.5rem; }
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-size: 0.95rem; color: var(--muted); }
+  .status::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--live); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 0.6rem transparent; } }
   .lede { max-width: 40rem; font-size: 1.25rem; line-height: 1.5; margin: 1.25rem 0; }
   .contact { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
 
-  /* Career trace */
+  /* career trace */
   .trace { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.25rem 0.75rem; }
-  .trace p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
-  .row { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
-  a.row:hover { background: var(--ground); }
+  .trace > p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+  .chips { display: none; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .js .chips { display: flex; }
+  .chip { font: inherit; font-size: 0.85rem; line-height: 1; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.75rem; cursor: pointer; }
+  .chip:hover { border-color: var(--signal); }
+  .chip[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .note { min-height: 1.5rem; margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: opacity 0.2s; }
+  a.row:hover { background: color-mix(in srgb, var(--signal) 8%, transparent); }
   .who { font-size: 0.95rem; font-weight: 500; line-height: 1.3; }
   .who small { display: block; font-weight: 400; color: var(--muted); }
   /* one gridline per year; January 2018 is month 2 of 110 */
@@ -55,28 +112,34 @@
   .axis { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
   .axis .lane { background: none; }
   .axis span { position: absolute; left: calc(var(--at) / 110 * 100%); font-variant-numeric: tabular-nums; }
+  .filtering .row.dim { opacity: 0.28; }
 
   section { padding: 3.5rem 0 0; }
   .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
   .results li { border-top: 3px solid var(--ink); padding-top: 0.75rem; }
-  .results strong { display: block; font: 700 2.25rem/1.1 var(--display); }
+  .results strong { display: block; font: 700 2.25rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
 
-  article { display: grid; grid-template-columns: 13rem 1fr; gap: 0 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+  article { display: grid; grid-template-columns: 13rem 1fr; gap: 0 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 4rem; transition: opacity 0.2s; }
   article .when { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  article ul { margin: 0.75rem 0 0; padding-left: 1.1rem; max-width: 44rem; }
+  article ul.points { margin: 0.75rem 0 0; padding-left: 1.1rem; max-width: 44rem; }
   article li { margin-bottom: 0.5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+  .tags li { margin: 0; font-size: 0.8rem; line-height: 1; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .tags li.hit { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .filtering article.dim { opacity: 0.35; }
 
   dl { display: grid; grid-template-columns: 13rem 1fr; gap: 0.9rem 1rem; margin: 0; }
   dt { font-weight: 600; }
   dd { margin: 0; }
 
-  footer { margin-top: 3.5rem; background: var(--ink); color: #fff; padding: 3rem 0; }
+  footer { margin-top: 3.5rem; background: var(--footer); color: #fff; padding: 3rem 0; }
   footer h2 { margin-bottom: 0.5rem; }
   footer a { color: #fff; }
 
   @media (max-width: 60rem) { .results { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 42rem) {
-    header.wrap { padding-top: 2.5rem; }
+    header.hero { padding-top: 2.5rem; }
+    .bar .link { display: none; }
     .results { grid-template-columns: 1fr; }
     .row, article, dl { grid-template-columns: 1fr; }
     .row { gap: 0.25rem; }
@@ -87,20 +150,34 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .span { animation: none; }
+    .span, .status::before { animation: none; }
+    .row, article { transition: none; }
   }
   @media print {
-    body { background: #fff; font-size: 10.5pt; }
+    body { background: #fff; color: #12233f; font-size: 10.5pt; }
+    .bar, .chips, .note, .status { display: none; }
     .span { animation: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    footer { background: none; color: var(--ink); padding: 1rem 0; }
-    footer a { color: var(--ink); }
+    footer { background: none; color: #12233f; padding: 1rem 0; }
+    footer a { color: #12233f; }
     article { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="wrap">
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Prajeesh Kurup Pramod</a>
+    <a class="link" href="#experience">Experience</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#contact">Contact</a>
+    <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</div>
+
+<header class="wrap hero" id="top">
+  <p class="status">Senior Software Engineer at Automation Anywhere, Bengaluru</p>
   <h1>Prajeesh Kurup Pramod</h1>
   <p class="lede">Senior Software Engineer building high-throughput distributed backends, enterprise integrations and AI-powered automation in Java and Go.</p>
   <ul class="contact">
@@ -111,26 +188,28 @@
   </ul>
 </header>
 
-<main class="wrap">
-  <nav class="trace" aria-label="Career timeline">
-    <p>Career trace, November 2017 to today. Pick a span to read about the role.</p>
-    <a class="row" href="#aa-senior">
+<main class="wrap" id="main">
+  <nav class="trace" id="trace" aria-label="Career timeline">
+    <p>Career trace, November 2017 to today. Pick a technology to see where I used it, or pick a span to read about the role.</p>
+    <ul class="chips" id="chips" aria-label="Filter by technology"></ul>
+    <p class="note" id="note" aria-live="polite"></p>
+    <a class="row" href="#aa-senior" data-tech="gRPC|SSE|WebSockets|Microsoft Graph API|AWS|Kubernetes" title="Senior Software Engineer, Automation Anywhere">
       <div class="who">Automation Anywhere<small>Mar 2024 to present</small></div>
       <div class="lane"><span class="span live" style="--from:76;--len:34"></span></div>
     </a>
-    <a class="row" href="#evoluteiq">
+    <a class="row" href="#evoluteiq" data-tech="" title="Senior Software Engineer, EvoluteIQ">
       <div class="who">EvoluteIQ<small>Aug 2023 to Feb 2024</small></div>
       <div class="lane"><span class="span" style="--from:69;--len:7"></span></div>
     </a>
-    <a class="row" href="#aa-sde">
+    <a class="row" href="#aa-sde" data-tech="Spring Boot|AWS|GCP" title="Senior Software Development Engineer, Automation Anywhere">
       <div class="who">Automation Anywhere<small>Jan 2022 to Aug 2023</small></div>
       <div class="lane"><span class="span" style="--from:50;--len:19"></span></div>
     </a>
-    <a class="row" href="#payex">
+    <a class="row" href="#payex" data-tech="Vert.x|Apache NiFi|Kafka" title="Java Developer, Global PayEX">
       <div class="who">Global PayEX<small>Mar 2021 to Jan 2022</small></div>
       <div class="lane"><span class="span" style="--from:40;--len:10"></span></div>
     </a>
-    <a class="row" href="#torry">
+    <a class="row" href="#torry" data-tech="Vert.x|CI/CD" title="Software Engineer, Torry Harris Business Solutions">
       <div class="who">Torry Harris<small>Nov 2017 to Mar 2021</small></div>
       <div class="lane"><span class="span" style="--from:0;--len:40"></span></div>
     </a>
@@ -154,21 +233,21 @@
   <section aria-labelledby="results">
     <h2 id="results">Results</h2>
     <ul class="results">
-      <li><strong>30%</strong>lower latency in the services behind AI-driven Automation Summary and Recommendations</li>
-      <li><strong>99.9%</strong>availability target achieved across AWS and Kubernetes</li>
-      <li><strong>15%</strong>less cloud overhead through AWS and GCP resource optimisation</li>
-      <li><strong>2 interns</strong>mentored into full-time roles</li>
+      <li><strong data-to="30" data-suffix="%">30%</strong>lower latency in the services behind AI-driven Automation Summary and Recommendations</li>
+      <li><strong data-to="99.9" data-dec="1" data-suffix="%">99.9%</strong>availability target achieved across AWS and Kubernetes</li>
+      <li><strong data-to="15" data-suffix="%">15%</strong>less cloud overhead through AWS and GCP resource optimisation</li>
+      <li><strong data-to="2" data-suffix=" interns">2 interns</strong>mentored into full-time roles</li>
     </ul>
   </section>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
 
-    <article id="aa-senior">
+    <article id="aa-senior" data-tech="gRPC|SSE|WebSockets|Microsoft Graph API|AWS|Kubernetes">
       <p class="when">Mar 2024 to present<br>Bengaluru</p>
       <div>
         <h3>Senior Software Engineer, Automation Anywhere</h3>
-        <ul>
+        <ul class="points">
           <li>Architected and scaled the backend services behind AI-driven Automation Summary and Recommendations, optimising processing pipelines and cutting latency by 30% for enterprise customers.</li>
           <li>Technical owner for core Automation Discovery components, designing high-throughput data processing with gRPC, Server-Sent Events and WebSockets.</li>
           <li>Conceived and delivered the macOS Outlook integration package from scratch, expanding the platform and helping secure key enterprise revenue.</li>
@@ -176,53 +255,57 @@
           <li>Established team-wide practices for architecture, security and code review, and mentored junior engineers.</li>
           <li>Led root-cause analyses and resolved complex distributed system issues across AWS and Kubernetes, achieving a 99.9% availability target.</li>
         </ul>
+        <ul class="tags" aria-label="Technologies"><li>gRPC</li><li>SSE</li><li>WebSockets</li><li>Microsoft Graph API</li><li>AWS</li><li>Kubernetes</li></ul>
       </div>
     </article>
 
-    <article id="evoluteiq">
+    <article id="evoluteiq" data-tech="">
       <p class="when">Aug 2023 to Feb 2024<br>Bengaluru</p>
       <div>
         <h3>Senior Software Engineer, EvoluteIQ</h3>
-        <ul>
+        <ul class="points">
           <li>Designed and built an enterprise data catalog, taxonomy and classification engine that powers intelligent workflow automation and structured data parsing.</li>
         </ul>
       </div>
     </article>
 
-    <article id="aa-sde">
+    <article id="aa-sde" data-tech="Spring Boot|AWS|GCP">
       <p class="when">Jan 2022 to Aug 2023<br>Bengaluru</p>
       <div>
         <h3>Senior Software Development Engineer, Automation Anywhere</h3>
-        <ul>
+        <ul class="points">
           <li>Architected and delivered key features for the IQ Bot and Co-Pilot platforms with Spring Boot microservices.</li>
           <li>Built diagnostic utilities that isolated system and cloud infrastructure anomalies, improving resilience and self-healing.</li>
           <li>Worked with Cloud Operations on AWS and GCP edge cases, with optimisations that cut cloud overhead by 15%.</li>
           <li>Led critical investigations with L2/L3 support, unblocking high-value enterprise accounts with customer-specific patches and diagnostics.</li>
         </ul>
+        <ul class="tags" aria-label="Technologies"><li>Spring Boot</li><li>AWS</li><li>GCP</li></ul>
       </div>
     </article>
 
-    <article id="payex">
+    <article id="payex" data-tech="Vert.x|Apache NiFi|Kafka">
       <p class="when">Mar 2021 to Jan 2022<br>Mumbai</p>
       <div>
         <h3>Java Developer, Global PayEX</h3>
-        <ul>
+        <ul class="points">
           <li>Subject matter expert for Eclipse Vert.x, driving the migration of a monolithic financial platform to reactive microservices.</li>
           <li>Worked with clients and executive leadership to design a secure, scalable data ingestion pipeline with Apache NiFi and Kafka.</li>
           <li>Architected Vert.x applications for major financial institutions that met strict compliance and security audit requirements.</li>
         </ul>
+        <ul class="tags" aria-label="Technologies"><li>Vert.x</li><li>Apache NiFi</li><li>Kafka</li></ul>
       </div>
     </article>
 
-    <article id="torry">
+    <article id="torry" data-tech="Vert.x|CI/CD">
       <p class="when">Nov 2017 to Mar 2021<br>Bengaluru</p>
       <div>
         <h3>Software Engineer, Torry Harris Business Solutions</h3>
-        <ul>
+        <ul class="points">
           <li>Core member of the gateway team, owning design, low-level design documentation, development and production deployment of an enterprise API management tool.</li>
           <li>Built an event-driven, non-blocking API gateway on Vert.x for low-latency, high-concurrency traffic.</li>
           <li>Led a developer team on a tight-deadline gateway initiative while directing CI/CD automation across multiple products.</li>
         </ul>
+        <ul class="tags" aria-label="Technologies"><li>Vert.x</li><li>CI/CD</li></ul>
       </div>
     </article>
   </section>
@@ -247,7 +330,7 @@
   </section>
 </main>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
     <p style="margin:0"><a href="mailto:prajeeshkpramod@gmail.com">prajeeshkpramod@gmail.com</a></p>
@@ -255,5 +338,75 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  /* theme toggle */
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.setAttribute('aria-pressed', dark);
+    btn.textContent = dark ? 'Light mode' : 'Dark mode';
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+
+  /* technology filter: chips come from the same data attributes the roles carry */
+  var rows = [].slice.call(document.querySelectorAll('.row[data-tech]'));
+  var roles = [].slice.call(document.querySelectorAll('article[data-tech]'));
+  var trace = document.getElementById('trace'), chipBox = document.getElementById('chips'), note = document.getElementById('note');
+  function techOf(el) { return el.dataset.tech ? el.dataset.tech.split('|') : []; }
+  var all = [];
+  rows.forEach(function (r) { techOf(r).forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
+  all.sort(function (a, b) { return a.localeCompare(b); });
+  all.forEach(function (t) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { apply(b.getAttribute('aria-pressed') === 'true' ? null : t); });
+    li.appendChild(b); chipBox.appendChild(li);
+  });
+  function apply(tech) {
+    [].forEach.call(chipBox.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', String(c.textContent === tech)); });
+    trace.classList.toggle('filtering', !!tech);
+    document.body.classList.toggle('filtering', !!tech);
+    var hits = [];
+    rows.forEach(function (r) {
+      var on = !tech || techOf(r).indexOf(tech) >= 0;
+      r.classList.toggle('dim', !on);
+      if (tech && on) hits.push(r.querySelector('.who').childNodes[0].textContent + ' (' + r.querySelector('small').textContent + ')');
+    });
+    roles.forEach(function (a) {
+      a.classList.toggle('dim', !!tech && techOf(a).indexOf(tech) < 0);
+      [].forEach.call(a.querySelectorAll('.tags li'), function (li) { li.classList.toggle('hit', li.textContent === tech); });
+    });
+    note.textContent = tech ? tech + ' appears in ' + hits.length + (hits.length === 1 ? ' role: ' : ' roles: ') + hits.join('; ') + '.' : '';
+  }
+
+  /* count the result figures up once, when they scroll into view */
+  var nums = [].slice.call(document.querySelectorAll('[data-to]'));
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '', t0 = performance.now();
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / 900), v = to * (1 - Math.pow(1 - p, 3));
+          el.textContent = v.toFixed(dec) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { io.observe(n); });
+  }
+})();
+</script>
 </body>
 </html>
